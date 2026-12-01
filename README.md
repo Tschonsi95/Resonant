@@ -171,7 +171,7 @@ Sources/ResonantApp/
 
 Der Eingang wird nach einem Gerätewechsel asynchron stabilisiert und mit einem `AVAudioSinkNode` ausdrücklich im nativen Hardwareformat verbunden. Ein veraltetes `outputFormat` des noch unverbundenen Eingangs wird nicht mehr als Aufnahmeformat verwendet. Der Sink ist ein reiner Aufnahmepfad ohne Verbindung zu Lautsprecherausgängen. Parallele Starts desselben Geräts teilen den Öffnungsvorgang.
 
-Core-Audio-Aufnahmen schreiben in einen begrenzten, vorab angelegten Ringpuffer. Der Callback wartet nicht auf den Analyse-Lock; bei ausgelassenen Blöcken wird anhand der Sample-Zeit die Kontinuität zurückgesetzt. FFT und Laufzeitberechnung laufen außerhalb des Audio-Callbacks. Die Oberfläche aktualisiert mit etwa 5 Hz. Das ist noch kein unter allen Last- und Treiberbedingungen validierter Echtzeit-Audio-Unterbau.
+Core-Audio-Aufnahmen schreiben in einen begrenzten, vorab angelegten Ringpuffer. Der Callback wartet nicht auf den Analyse-Lock; bei ausgelassenen Blöcken wird anhand der Sample-Zeit die Kontinuität zurückgesetzt. FFT und Laufzeitberechnung laufen außerhalb des Audio-Callbacks. Das Live-Spektrum kann mit 10, 20 oder 30 Bildern pro Sekunde aktualisiert werden. Der Zeitverlauf erfasst bis zu fünf Zeilen pro Sekunde und lässt Lücken sichtbar, wenn Audiodaten ausbleiben. Das ist noch kein unter allen Last- und Treiberbedingungen validierter Echtzeit-Audio-Unterbau.
 
 `ResonantAudio/GeneratorRenderer.swift` kapselt den Generator-Callback ohne MainActor-Isolation. Er wird ausschließlich vom Audiothread gerendert; die Oberfläche steuert nur Start, Stopp und die Pegelrampe. Dadurch entfällt der in 0.5.1 beobachtete Absturz durch eine Executor-Prüfung auf dem Audiothread.
 
@@ -197,3 +197,5 @@ Geräte-Dropdowns, Kanalzuordnung und Delay-Eingabe wurden in der App geprüft. 
 Nicht enthalten: Mehrzeitfenster-Transferanalyse, wählbare Glättung/Langzeitmittelung, Messmikrofon-/SPL-Kalibrierung, Mehrpunktmittelung, Sweep-/Impulsantwortworkflow, automatische System-EQ-Korrektur und Herstelleradapter. Die App bleibt ein eigenes kompaktes Messprojekt, kein vollständiger Nachbau von Smaart 9.
 
 Validierung 0.7.2: Release-Build und alle Offline-Prüfungen bestanden. Live-Test mit dem eingebauten MacBook-Pro-Mikrofon: laufende Pegel-/Spektrumanzeige, vollständig gefüllter Zeitverlauf, Scrollen und Pause geprüft. Externe Focusrite-/Dante-Geräte wurden weiterhin nicht physisch geprüft.
+
+Validierung 0.7.3: Release-Build und Offline-Prüfungen bestanden. Fehlende Eingangsblöcke, digitale Stille und die Wiederaufnahme wurden mit simulierten Eingangsdaten geprüft. Die beiden Auswahlmenüs und die Frequenzachse wurden in der App geprüft.
